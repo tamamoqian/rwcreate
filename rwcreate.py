@@ -574,16 +574,17 @@ build_version:1
 
 MOD_INFO = r'''[mod]
 title:template
-build_name:template
-build_version:1
 description:-template
 minVersion:1.15
-tags: maps, units
-thumbnail:
-[music]
-sourceFolder:res
-whenUsingUnitsFromThisMod_playExclusively:true
-addToNormalPlaylist:true
+
+#tags:
+
+#thumbnail:icon.png
+
+#[music]
+#sourceFolder:res
+#whenUsingUnitsFromThisMod_playExclusively:true
+#addToNormalPlaylist:true
 '''
 
 
