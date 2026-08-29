@@ -40,28 +40,28 @@ def log(message, level="info"):
     if level == "error":
 
         print(
-            f"{RED}{message} {prefix}{RESET}"
+            f"{RED}{prefix} {message}{RESET}"
         )
 
 
     elif level == "success":
 
         print(
-            f"{GREEN}{message} {prefix}{RESET}"
+            f"{GREEN}{prefix} {message}{RESET}"
         )
 
 
     elif level == "warning":
 
         print(
-            f"{YELLOW}{message} {prefix}{RESET}"
+            f"{YELLOW}{prefix} {message}{RESET}"
         )
 
 
     else:
 
         print(
-            f"{message} {prefix}"
+            f"{prefix} {message}"
         )
 
 
@@ -108,28 +108,28 @@ def log(message, level="info"):
     if level == "error":
 
         print(
-            f"{RED}{message} {prefix}{RESET}"
+            f"{RED}{prefix} {message}{RESET}"
         )
 
 
     elif level == "success":
 
         print(
-            f"{GREEN}{message} {prefix}{RESET}"
+            f"{GREEN}{prefix} {message}{RESET}"
         )
 
 
     elif level == "warning":
 
         print(
-            f"{YELLOW}{message} {prefix}{RESET}"
+            f"{YELLOW}{prefix} {message}{RESET}"
         )
 
 
     else:
 
         print(
-            f"{message} {prefix}"
+            f"{prefix} {message}"
         )
 
 
@@ -472,28 +472,28 @@ def log(message, level="info"):
     if level == "error":
 
         print(
-            f"{RED}{message} {prefix}{RESET}"
+            f"{RED}{prefix} {message}{RESET}"
         )
 
 
     elif level == "success":
 
         print(
-            f"{GREEN}{message} {prefix}{RESET}"
+            f"{GREEN}{prefix} {message}{RESET}"
         )
 
 
     elif level == "warning":
 
         print(
-            f"{YELLOW}{message} {prefix}{RESET}"
+            f"{YELLOW}{prefix} {message}{RESET}"
         )
 
 
     else:
 
         print(
-            f"{message} {prefix}"
+            f"{prefix} {message}"
         )
 
 
