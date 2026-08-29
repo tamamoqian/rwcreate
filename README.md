@@ -1,6 +1,6 @@
 # Mod Build API
 
-### `create.py`
+### `rwcreate.py`
 Creates the basic mod project structure.
 
 ### `build.py`
