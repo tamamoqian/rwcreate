@@ -133,37 +133,39 @@ def log(message, level="info"):
         )
 
 
-
-def load_mod_info():
+def load_build_config():
 
     info = {}
 
-    path = ROOT / "mod-info.txt"
-
+    path = ROOT / "build.conf"
 
     log(
         f"Reading file: {path}"
     )
 
-
     if not path.exists():
 
         log(
-            "mod-info.txt not found",
-            "error"
+            "build.conf not found, creating default configuration",
+            "warning"
         )
 
-        raise FileNotFoundError(
-            "Missing mod-info.txt"
+        path.write_text(
+            "build_name:template\n"
+            "build_version:1\n",
+            encoding="utf-8"
         )
 
+        log(
+            f"Created default configuration: {path}",
+            "success"
+        )
 
     for line in path.read_text(
         encoding="utf-8"
     ).splitlines():
 
         line = line.strip()
-
 
         if ":" in line:
 
@@ -174,21 +176,17 @@ def load_mod_info():
 
             info[key.strip()] = value.strip()
 
-
-
     log(
-        "Loaded mod information:",
+        "Loaded build configuration:",
         "success"
     )
 
     print(info)
 
-
-
     if "build_name" not in info:
 
         log(
-            "Missing build_name in mod-info.txt",
+            "Missing build_name in build.conf",
             "error"
         )
 
@@ -196,18 +194,16 @@ def load_mod_info():
             "Missing build_name"
         )
 
-
     if "build_version" not in info:
 
         log(
-            "Missing build_version in mod-info.txt",
+            "Missing build_version in build.conf",
             "error"
         )
 
         raise Exception(
             "Missing build_version"
         )
-
 
     return info
 
@@ -314,15 +310,14 @@ def main():
 
     try:
 
-        info = load_mod_info()
-
+        config = load_build_config()
 
         filename = (
-            info["build_name"]
+            config["build_name"]
             +
             "_"
             +
-            info["build_version"]
+            config["build_version"]
         )
 
 
@@ -476,6 +471,9 @@ if __name__ == "__main__":
     main()
 '''
 
+BUILD_CONF = r'''build_name:template
+build_version:1
+'''
 
 MOD_INFO = r'''[mod]
 title:template
@@ -573,6 +571,10 @@ def main():
             BUILD_SCRIPT
         )
 
+        create_file(
+            "build.conf",
+            BUILD_CONF
+        )
 
         create_file(
             "clean.py",
