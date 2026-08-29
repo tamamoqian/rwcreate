@@ -176,6 +176,124 @@ def load_build_config():
 
             info[key.strip()] = value.strip()
 
+
+
+    if "build_name" not in info:
+
+        log(
+            "build_name not found in build.conf",
+            "warning"
+        )
+
+        info["build_name"] = "template"
+
+
+    if "build_version" not in info:
+
+        log(
+            "build_version not found in build.conf",
+            "warning"
+        )
+
+        info["build_version"] = "1"
+
+
+
+    build_name = info["build_name"]
+    build_version = info["build_version"]
+
+
+    # Characters forbidden or problematic in common file systems
+    invalid_chars = '<>:"/\\|?*'
+
+
+    if any(
+        char in build_name
+        for char in invalid_chars
+    ):
+
+        log(
+            f"build_name contains invalid filename characters: {build_name}",
+            "warning"
+        )
+
+
+    if any(
+        char in build_version
+        for char in invalid_chars
+    ):
+
+        log(
+            f"build_version contains invalid filename characters: {build_version}",
+            "warning"
+        )
+
+
+    # Windows reserved device names
+    reserved_names = {
+        "CON",
+        "PRN",
+        "AUX",
+        "NUL",
+        "COM1",
+        "COM2",
+        "COM3",
+        "COM4",
+        "COM5",
+        "COM6",
+        "COM7",
+        "COM8",
+        "COM9",
+        "LPT1",
+        "LPT2",
+        "LPT3",
+        "LPT4",
+        "LPT5",
+        "LPT6",
+        "LPT7",
+        "LPT8",
+        "LPT9"
+    }
+
+
+    if build_name.upper() in reserved_names:
+
+        log(
+            f"build_name is a reserved filename: {build_name}",
+            "warning"
+        )
+
+
+    if build_version.upper() in reserved_names:
+
+        log(
+            f"build_version is a reserved filename: {build_version}",
+            "warning"
+        )
+
+
+    # Windows does not allow filenames ending with
+    # a space or a period.
+    if build_name.endswith(
+        (" ", ".")
+    ):
+
+        log(
+            f"build_name ends with an invalid character: {build_name}",
+            "warning"
+        )
+
+
+    if build_version.endswith(
+        (" ", ".")
+    ):
+
+        log(
+            f"build_version ends with an invalid character: {build_version}",
+            "warning"
+        )
+
+
     log(
         "Loaded build configuration:",
         "success"
@@ -183,27 +301,6 @@ def load_build_config():
 
     print(info)
 
-    if "build_name" not in info:
-
-        log(
-            "Missing build_name in build.conf",
-            "error"
-        )
-
-        raise Exception(
-            "Missing build_name"
-        )
-
-    if "build_version" not in info:
-
-        log(
-            "Missing build_version in build.conf",
-            "error"
-        )
-
-        raise Exception(
-            "Missing build_version"
-        )
 
     return info
 
